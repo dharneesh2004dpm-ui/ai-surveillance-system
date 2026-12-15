@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 import logging
@@ -64,6 +64,7 @@ class MJPEGPreviewServer:
                 if parsed.path == "/health":
                     payload = json.dumps(parent._health_provider()).encode("utf-8")
                     self.send_response(HTTPStatus.OK)
+                    self.send_header("Access-Control-Allow-Origin", "*")
                     self.send_header("Content-Type", "application/json")
                     self.send_header("Content-Length", str(len(payload)))
                     self.end_headers()
@@ -81,6 +82,7 @@ class MJPEGPreviewServer:
                         self.send_error(HTTPStatus.NOT_FOUND, "No frame available")
                         return
                     self.send_response(HTTPStatus.OK)
+                    self.send_header("Access-Control-Allow-Origin", "*")
                     self.send_header("Content-Type", "image/jpeg")
                     self.send_header("Content-Length", str(len(jpeg)))
                     self.end_headers()

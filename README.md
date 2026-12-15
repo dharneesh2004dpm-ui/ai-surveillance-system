@@ -1,18 +1,8 @@
-﻿# AI Behavioral Surveillance & Asset Protection System
+# AI Behavioral Surveillance & Asset Protection System (V1)
 
-Privacy-conscious behavioral surveillance platform built with YOLOv8, OpenCV, Django REST Framework, and React.
-# AI Behavioral Surveillance & Asset Protection System
+Privacy-conscious, human-in-the-loop behavioral surveillance platform built with YOLOv8n + ByteTrack, Django REST Framework, and React + Vite + Tailwind CSS.
 
-Privacy-conscious behavioral surveillance platform built with YOLOv8, OpenCV, Django REST Framework, and React.
-Outputs candidate events for human verification—no facial recognition or biometric profiling.
-
-## Phase 1 Quickstart (Windows 11 + PowerShell)
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install torch==2.5.1 torchvision==0.20.1 --index-url [https://download.pytorch.org/whl/cu124](https://download.pytorch.org/whl/cu124)
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python scripts/check_env.py
-python -m vision_engine.main
+## Quick Start (Windows 11 PowerShell)
+1. Terminal 1 (Backend): python backend/manage.py runserver 127.0.0.1:8000
+2. Terminal 2 (Engine): python -m vision_engine.main
+3. Terminal 3 (Frontend): cd frontend; npm run dev -> http://127.0.0.1:5173

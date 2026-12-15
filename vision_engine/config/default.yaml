@@ -18,3 +18,10 @@
   mjpeg_port: 8081
   stream_token: ""
   show_local_window: true
+  telegram_enabled: true
+  alert_cooldown_sec: 30.0
+  alert_risk_threshold: 40
+  siren_enabled: true
+  siren_sound_path: "assets/siren.wav"
+  dashboard_url: "http://127.0.0.1:5173"
+  outbox_db_path: "logs/outbox_events.sqlite3"
