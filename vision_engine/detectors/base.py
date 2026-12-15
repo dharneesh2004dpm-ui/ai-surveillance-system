@@ -7,12 +7,13 @@ import numpy as np
 
 @dataclass(frozen=True)
 class Detection:
-    """Single object detection result in pixel coordinates."""
+    """Single object detection or tracked detection in pixel coordinates."""
 
     bbox_xyxy: tuple[int, int, int, int]
     confidence: float
     class_id: int
     class_name: str
+    track_id: int | None = None
 
     @property
     def foot_point(self) -> tuple[int, int]:
@@ -22,7 +23,7 @@ class Detection:
 
 
 class BaseDetector(ABC):
-    """Abstract detector interface so V1 detection and V2 pose models share a contract."""
+    """Abstract detector interface so V1 detection/tracking and V2 pose models share a contract."""
 
     @property
     @abstractmethod
@@ -36,4 +37,8 @@ class BaseDetector(ABC):
 
     @abstractmethod
     def detect(self, frame: np.ndarray) -> list[Detection]:
-        """Run inference on a BGR OpenCV frame and return filtered detections."""
+        """Run single-frame detection on a BGR frame."""
+
+    @abstractmethod
+    def track(self, frame: np.ndarray) -> list[Detection]:
+        """Run detection + multi-object tracking on a BGR frame."""

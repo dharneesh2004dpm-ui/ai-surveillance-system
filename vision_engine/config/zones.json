@@ -1,0 +1,19 @@
+{
+  "cameras": {
+    "0": [
+      {
+        "zone_id": "zone-center-1",
+        "zone_name": "Restricted Entry Zone",
+        "polygon": [
+          [0.25, 0.25],
+          [0.75, 0.25],
+          [0.75, 0.99],
+          [0.25, 0.99]
+        ],
+        "observe_threshold_sec": 3.0,
+        "loiter_threshold_sec": 5.0,
+        "enabled": true
+      }
+    ]
+  }
+}

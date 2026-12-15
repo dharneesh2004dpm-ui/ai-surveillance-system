@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IncidentEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "camera_id",
+    "camera_name",
+    "threat_type",
+    "timestamp",
+    "confidence",
+    "risk_score",
+    "risk_level",
+    "description",
+    "contributing_signals"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "camera_id": { "type": "string" },
+    "camera_name": { "type": "string" },
+    "threat_type": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "risk_level": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+    "description": { "type": "string" },
+    "zone_id": { "type": ["string", "null"] },
+    "zone_name": { "type": ["string", "null"] },
+    "track_id": { "type": ["integer", "null"] },
+    "image_path": { "type": ["string", "null"] },
+    "video_path": { "type": ["string", "null"] },
+    "contributing_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "weight", "timestamp"],
+        "properties": {
+          "name": { "type": "string" },
+          "weight": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  }
+}
