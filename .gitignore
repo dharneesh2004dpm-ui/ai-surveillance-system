@@ -1,0 +1,35 @@
+﻿# Environments & Python
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Models, Media & Runtime Artifacts
+models/*.pt
+models/*.onnx
+media/
+captures/
+logs/
+*.log
+*.mp4
+*.avi
+*.jpg
+*.png
+!docs/**/*.png
+
+# Databases
+*.sqlite3
+*.db
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

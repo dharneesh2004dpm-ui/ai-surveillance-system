@@ -1,0 +1,8 @@
+﻿vision:
+  model_path: "models/yolov8n.pt"
+  imgsz: 640
+  confidence: 0.45
+  inference_fps: 15
+  device: "auto"
+  camera_index: 0
+  log_level: "INFO"
